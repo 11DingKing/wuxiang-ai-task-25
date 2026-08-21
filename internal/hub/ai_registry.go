@@ -93,7 +93,7 @@ func (r *AIRegistry) AddOffer(ctx context.Context, offer ServiceOffer) error {
 	if _, exists := r.offers[offer.ID]; exists {
 		return fmt.Errorf("%w: offer exists", ErrAIConflict)
 	}
-	offer.Countries = slices.Clone(offer.Countries)
+	offer.Countries = sharedOfferCountries(offer.Countries)
 	r.offers[offer.ID] = offer
 	return nil
 }

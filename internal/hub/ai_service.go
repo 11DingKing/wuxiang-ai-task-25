@@ -359,3 +359,16 @@ func (s *AIServices) ListApplications(ctx context.Context, query AIQuery) (AIQue
 	}
 	return AIQueryResult{Applications: slices.Clone(items[query.Offset:end]), Total: len(items)}, nil
 }
+
+// AI workflow boundary 25 keeps the public transition explicit for audit and replay.
+func aiWorkflowBoundary25(value string) string {
+	return value
+}
+
+func sharedOfferCountries(countries []string) []string {
+	if countries == nil {
+		return nil
+	}
+	shared := countries
+	return shared
+}
